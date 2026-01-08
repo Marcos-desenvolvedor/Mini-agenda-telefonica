@@ -1,19 +1,13 @@
 import promptSync from "prompt-sync";
 const prompt = promptSync();
 
-let Contatos = [
-  {
-    contato: "Pai",
-    DDD: "34",
-    telefone: "997702750",
-  },
-];
+let Contatos = [];
 
 function isStringNumeric(str) {
   return typeof str === "string" && !isNaN(str) && isFinite(str);
 }
 
-function AdicionarContato() {
+function AdicionarNome() {
   let nome = prompt("NOME: ");
 
   while (nome === "") {
@@ -21,6 +15,10 @@ function AdicionarContato() {
     nome = prompt("NOME: ");
   }
 
+  return nome;
+}
+
+function AdicionarDDD() {
   let ddd = prompt("DDD: ");
 
   while (true) {
@@ -37,6 +35,10 @@ function AdicionarContato() {
     }
   }
 
+  return ddd;
+}
+
+function AdicionarNumero() {
   let numero = prompt("NÚMERO: ");
 
   while (true) {
@@ -51,7 +53,14 @@ function AdicionarContato() {
         numero = prompt("NÚMERO: ");
       }
     }
+    return numero;
   }
+}
+
+function AdicionarContato() {
+  const nome = AdicionarNome();
+  const ddd = AdicionarDDD();
+  const numero = AdicionarNumero();
 
   Contatos.push({
     contato: nome,
@@ -93,9 +102,7 @@ function EditarNome() {
   ContatoBuscado.contato = NovoNome;
 }
 
-function EditarNumero() {
-  const ContatoBuscado = BuscarPorNome();
-
+function NovoDD() {
   let NovoDD = prompt("NOVO DD: ");
 
   while (true) {
@@ -111,7 +118,10 @@ function EditarNumero() {
       }
     }
   }
+  return NovoDD;
+}
 
+function NovoNumero() {
   let NovoNumero = prompt("NOVO NÚMERO: ");
 
   while (true) {
@@ -127,9 +137,18 @@ function EditarNumero() {
       }
     }
   }
+  return NovoNumero;
+}
 
-  ContatoBuscado.DDD = NovoDD;
-  ContatoBuscado.telefone = NovoNumero;
+function EditarNumero() {
+  const ContatoBuscado = BuscarPorNome();
+
+  const novoDD = NovoDD();
+
+  const novoNumero = NovoNumero();
+
+  ContatoBuscado.DDD = novoDD;
+  ContatoBuscado.telefone = novoNumero;
 }
 
 function EditarContato() {
